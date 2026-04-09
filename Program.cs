@@ -1,12 +1,18 @@
+using api.Data;
+using api.Services;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddDbContext<TransactionDb>(opt =>
-    opt.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
+    opt.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection"))
+);
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+
+builder.Services.AddScoped<TransactionService>();
+builder.Services.AddControllers();
 
 var app = builder.Build();
 
@@ -16,7 +22,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-app.MapPost("/transaction", async (Transaction transaction, TransactionDb db) =>
+/* app.MapPost("/transaction", async (Transaction transaction, TransactionDb db) =>
     {
         db.Transactions.Add(transaction);
         await db.SaveChangesAsync();
@@ -54,5 +60,7 @@ app.MapDelete("/transaction/{id}", async (int id, TransactionDb db) =>
         return Results.NoContent();
     }
     return Results.NotFound();
-});
+}); */
+
+app.MapControllers();
 app.Run();

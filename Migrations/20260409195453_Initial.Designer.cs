@@ -3,13 +3,14 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
+using api.Data;
 
 #nullable disable
 
 namespace api.Migrations
 {
     [DbContext(typeof(TransactionDb))]
-    [Migration("20260409150439_Initial")]
+    [Migration("20260409195453_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
@@ -18,7 +19,7 @@ namespace api.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "8.0.0");
 
-            modelBuilder.Entity("Transaction", b =>
+            modelBuilder.Entity("api.Models.TransactionModel", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()

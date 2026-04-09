@@ -1,4 +1,6 @@
-public class Transaction
+namespace api.Models;
+
+public class TransactionModel
 {
     public int Id { get; set; }
     public required string Name { get; set; }
