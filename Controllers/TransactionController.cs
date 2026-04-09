@@ -29,10 +29,24 @@ public class TransactionController : ControllerBase
         return transaction is not null ? Ok(transaction) : NotFound("ID não encontrado!");
     }
 
+    [HttpPost]
+    public async Task<ActionResult> Create(TransactionModel transaction)
+    {
+        await _service.Create(transaction);
+        return Ok();
+    }
+
     [HttpDelete("{id}")]
     public async Task<ActionResult> Delete(int id)
     {
         var success = await _service.Delete(id);
         return success ? Ok() : NotFound();
+    }
+
+    [HttpPut("{id}")]
+    public async Task<ActionResult> Update(int id, TransactionModel transaction)
+    {
+        var t = await _service.Update(id, transaction);
+        return t is not null ? Ok() : NotFound("ID not found");
     }
 }

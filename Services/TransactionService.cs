@@ -33,7 +33,7 @@ public class TransactionService
 
     public async Task<Boolean> Delete(int id)
     {
-        var transaction = await GetById(id);
+        var transaction = await _db.Transactions.FindAsync(id);
         if (transaction is not null)
         {
             _db.Remove(transaction);
